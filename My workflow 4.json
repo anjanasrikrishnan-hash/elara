@@ -1,0 +1,395 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "99483b27-eb92-4929-925d-ec0e5c46a5fb",
+      "name": "Gmail Trigger",
+      "alwaysOutputData": true,
+      "notesInFlow": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "g6432TWPZuIMfUxd",
+          "name": "Gmail account"
+        }
+      },
+      "notes": "executing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f0d24f8-ae29-45ea-bff3-ad3c9dc56397",
+              "name": "snippet",
+              "value": "={{ $json.snippet }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b18fb4fa-0100-41cb-82df-170b20931b65",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b689ca74-d3bd-45f8-b50e-bcecf44ded99",
+              "leftValue": "={{$json[\"subject\"]}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "73e4e8b3-f71a-495f-a3c8-42cbe5fc7040",
+              "leftValue": "={{$json[\"emailText\"]}}",
+              "rightValue": "task",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "4dca8d74-9862-4e68-9126-a176483a322a",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "136247b5-c70f-48de-b298-be41b6a27c29",
+              "name": "taskName",
+              "value": "={{$json[\"subject\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "08c4520b-7aee-4094-94ff-1ad52f26fa20",
+              "name": "emailBody",
+              "value": "={{$json[\"snippet\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "e5adab8e-4a4f-47c8-bd02-34fbe261b540",
+              "name": "date",
+              "value": "={{new Date().toISOString()}}",
+              "type": "string"
+            },
+            {
+              "id": "57583743-6888-44fb-93b4-5ba7cb3f4dc1",
+              "name": "source",
+              "value": "\"Gmail\"",
+              "type": "string"
+            },
+            {
+              "id": "bde04c8a-0684-42d7-ac3b-79f835170a53",
+              "name": "status",
+              "value": "\"Pending\"",
+              "type": "string"
+            },
+            {
+              "id": "33d57b2c-9334-40d7-b816-c88164b571d5",
+              "name": "emailText",
+              "value": "={{$json[\"snippet\"]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        144,
+        144
+      ],
+      "id": "ee82071d-4fb0-4858-8e82-02caf3180cb4",
+      "name": "Extract Task"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appKSzrO07UWrwjjj",
+          "mode": "list",
+          "cachedResultName": "ELARA Tasks",
+          "cachedResultUrl": "https://airtable.com/appKSzrO07UWrwjjj"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblxCDUD5LvGsJMmC",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appKSzrO07UWrwjjj/tblxCDUD5LvGsJMmC"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Field Name": "={{$json[\"taskName\"]}}",
+            "Email Body": "={{$json[\"emailBody\"]}}",
+            "Status": "Pending",
+            "Source": "={{$json[\"source\"]}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Field Name",
+              "displayName": "Field Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email Body",
+              "displayName": "Email Body",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                },
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "In Progress",
+                  "value": "In Progress"
+                },
+                {
+                  "name": "Completed",
+                  "value": "Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Attachment Summary",
+              "displayName": "Attachment Summary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        496,
+        288
+      ],
+      "id": "11921cca-eb3c-4c34-966a-f519477543e7",
+      "name": "Create a record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "0V1pNTb3n9KUgA4t",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e883a025-4248-4772-af8c-08259554a9c8",
+              "name": "taskName",
+              "value": "={{$json[\"snippet\"].replace(/task:/i, \"\").trim()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        96
+      ],
+      "id": "64d7285d-d2b5-45d0-b24a-5de213dea7a0",
+      "name": "Edit Fields1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Extract Task",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Extract Task": {
+      "main": [
+        [
+          {
+            "node": "Create a record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record1": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "26fc66c0-03da-4095-861a-b967c7086afe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4b6089d75021b3f2992f4cca8f99f9801108f0c188a1cb45adf729893f92849e"
+  },
+  "id": "gVh0gGSI7roDn2sp",
+  "tags": []
+}
